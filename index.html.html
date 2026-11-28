@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>조수아 | 간호학과 포트폴리오</title>
+  <style>
+    /* 색상 변수 및 기본 설정 */
+    :root {
+      --primary-color: #2B7A78;     /* 주색: 신뢰감 있고 차분한 틸 그린 */
+      --primary-dark: #1E5654;      /* 강조 및 버튼 호버 색상 */
+      --secondary-color: #DEF2F1;   /* 보조색: 부드러운 민트 */
+      --bg-color: #F7FAFA;          /* 전체 페이지 배경색 */
+      --text-main: #17252A;         /* 기본 본문 텍스트 색상 */
+      --text-muted: #4A605F;        /* 보조 설명 텍스트 색상 */
+      --white: #FFFFFF;
+      --border-light: #D5E8E7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    /* 1. 상단 네비게이션 메뉴 */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-menu a:hover {
+      color: var(--primary-color);
+    }
+
+    /* 2. 헤더 섹션 */
+    header {
+      background-color: var(--secondary-color);
+      padding: 5.5rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-badge {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      letter-spacing: -0.6px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* 공통 섹션 레이아웃 */
+    section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* 3. 소개 섹션 */
+    .about-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 6px 24px rgba(43, 122, 120, 0.05);
+    }
+
+    .about-card p {
+      font-size: 1.05rem;
+      margin-bottom: 1.1rem;
+      color: var(--text-main);
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight {
+      color: var(--primary-color);
+      font-weight: 700;
+    }
+
+    /* 4. 프로젝트 갤러리 섹션 */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.2rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .project-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(43, 122, 120, 0.12);
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 360px;
+      background-color: var(--secondary-color);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 1rem;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .project-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #000000;
+      border-radius: 8px;
+    }
+
+    .audio-wrapper {
+      width: 100%;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .audio-wrapper audio {
+      width: 100%;
+      height: 40px;
+    }
+
+    /* 이미지 파일이 아직 없을 때를 대비한 안내 문구 스타일 */
+    .img-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .project-body {
+      padding: 1.6rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-category {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 0.4rem;
+    }
+
+    .project-body h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+      color: var(--text-main);
+    }
+
+    .project-body p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* 5. 스킬 섹션 */
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    .skill-tag {
+      background-color: var(--white);
+      color: var(--primary-color);
+      border: 1.5px solid var(--primary-color);
+      padding: 0.65rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .skill-tag:hover {
+      background-color: var(--primary-color);
+      color: var(--white);
+    }
+
+    /* 6. 연락처 섹션 */
+    .contact-card {
+      background-color: var(--secondary-color);
+      border-radius: 20px;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+      border: 1px solid var(--border-light);
+    }
+
+    .contact-card h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-card p {
+      color: var(--text-main);
+      margin-bottom: 1.8rem;
+      font-size: 1rem;
+    }
+
+    .email-btn {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(43, 122, 120, 0.25);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .email-btn:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    /* 푸터 */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-light);
+      background-color: var(--white);
+    }
+
+    /* 모바일 반응형 디자인 */
+    @media (max-width: 640px) {
+      nav {
+        padding: 0.9rem 4%;
+      }
+      .nav-brand {
+        font-size: 1rem;
+      }
+      .nav-menu {
+        gap: 0.9rem;
+      }
+      .nav-menu a {
+        font-size: 0.85rem;
+      }
+      header {
+        padding: 4rem 1.2rem;
+      }
+      header h1 {
+        font-size: 1.85rem;
+      }
+      header p {
+        font-size: 1rem;
+      }
+      section {
+        padding: 3.5rem 1.2rem;
+      }
+      .about-card {
+        padding: 1.8rem 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 네비게이션 메뉴 -->
+  <nav>
+    <a href="#" class="nav-brand">조수아 PORTFOLIO</a>
+    <ul class="nav-menu">
+      <li><a href="#about">소개</a></li>
+      <li><a href="#projects">프로젝트</a></li>
+      <li><a href="#skills">스킬</a></li>
+      <li><a href="#contact">연락처</a></li>
+    </ul>
+  </nav>
+
+  <!-- 2. 헤더 -->
+  <header>
+    <span class="header-badge">간호학과</span>
+    <h1>조수아</h1>
+    <p>환자의 눈높이에서 따뜻한 건강 정보를 전하는 예비 간호사입니다.</p>
+  </header>
+
+  <!-- 3. 소개 -->
+  <section id="about">
+    <div class="section-header">
+      <h2>소개</h2>
+      <p>전공 지식과 디지털 소통 역량을 함께 키워가고 있습니다</p>
+    </div>
+    <div class="about-card">
+      <p>안녕하세요, <span class="highlight">간호학과 조수아</span>입니다.</p>
+      <p>이번 학기 AI 도구를 활용해 개인 명함, 첫 임상실습 수칙 카드뉴스, 올바른 손 씻기 3단 접지 리플릿, 나의 버킷리스트 카드뉴스, 그리고 심폐소생술(CPR) 안내 영상을 제작했습니다. 손위생과 정확한 기록, 환자 정보 보호 같은 기본 간호 원칙과 개인의 목표를 시각 자료로 정리하며 전공의 기본기를 되새겼고, 핵심 내용을 명확하게 전달하는 소통의 중요성을 배운 뜻깊은 시간이었습니다.</p>
+    </div>
+  </section>
+
+  <!-- 4. 프로젝트 갤러리 -->
+  <section id="projects">
+    <div class="section-header">
+      <h2>프로젝트 갤러리</h2>
+      <p>이번 학기 AI를 활용해 제작한 작품들을 하나씩 살펴보세요</p>
+    </div>
+
+    <div class="project-grid">
+      <!-- 프로젝트 1: 개인 명함 -->
+      <article class="project-card">
+        <div class="project-thumb" style="background-color: #F4F6F5;">
+          <!-- 실제 파일(images/work01.png)이 있으면 우선 표시하고, 없으면 올려주신 명함 시안을 그대로 렌더링 -->
+          <img src="images/work01.png" alt="SUA CARE 명함 앞뒤 디자인" style="display:none;" onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+          <svg viewBox="0 0 600 440" style="width:100%; height:100%; max-width:520px; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.08));" xmlns="http://www.w3.org/2000/svg">
+            <!-- 명함 앞면 (상단) -->
+            <rect x="20" y="15" width="560" height="190" rx="4" fill="#F7F5EE"/>
+            <!-- 앞면 우측 상단/좌측 하단 나뭇잎 장식 -->
+            <path d="M470,15 Q520,65 580,55 L580,15 Z" fill="#DDE6DC"/>
+            <path d="M20,150 Q75,155 105,205 L20,205 Z" fill="#DDE6DC"/>
+            <g stroke="#567C6B" stroke-width="1.5" fill="#789D8B" opacity="0.85">
+              <path d="M55,205 Q58,155 48,125" fill="none"/>
+              <ellipse cx="43" cy="145" rx="4" ry="12" transform="rotate(-35 43 145)"/>
+              <ellipse cx="64" cy="155" rx="4" ry="12" transform="rotate(35 64 155)"/>
+              <ellipse cx="48" cy="122" rx="4" ry="11" transform="rotate(-10 48 122)"/>
+              <path d="M550,25 Q510,50 485,68" fill="none"/>
+              <ellipse cx="520" cy="36" rx="4" ry="12" transform="rotate(45 520 36)"/>
+              <ellipse cx="502" cy="64" rx="4" ry="12" transform="rotate(-35 502 64)"/>
+            </g>
+            <!-- 앞면 좌측 상단 심장 로고 -->
+            <path d="M72,44 C66,36 54,39 54,49 C54,59 72,70 72,70 C72,70 90,59 90,49 C90,39 78,36 72,44 Z" fill="none" stroke="#3B6353" stroke-width="2.2"/>
+            <polyline points="57,52 65,52 68,45 72,58 76,48 79,52 87,52" fill="none" stroke="#3B6353" stroke-width="2"/>
+            <text x="102" y="51" font-family="sans-serif" font-size="13" font-weight="700" fill="#3B6353" letter-spacing="3">SUA CARE</text>
+            <text x="102" y="65" font-family="sans-serif" font-size="7.5" font-weight="600" fill="#6D8A7D" letter-spacing="1.5">HEALTHY LIFE, TOGETHER</text>
+            <!-- 앞면 이름 및 소개 -->
+            <text x="102" y="108" font-family="serif" font-size="27" font-weight="700" fill="#2E5244" letter-spacing="6">조수아</text>
+            <text x="104" y="131" font-family="sans-serif" font-size="13" font-weight="600" fill="#4B6E5F">간호학과</text>
+            <line x1="104" y1="143" x2="265" y2="143" stroke="#C5D3CA" stroke-width="1.2"/>
+            <text x="104" y="162" font-family="sans-serif" font-size="11" fill="#4B6E5F">사람의 오늘이 더 건강하고</text>
+            <text x="104" y="178" font-family="sans-serif" font-size="11" fill="#4B6E5F">행복하길 바라는 마음으로</text>
+            <!-- 앞면 우측 청진기 하트 일러스트 -->
+            <path d="M415,82 C398,62 372,70 372,94 C372,118 415,142 415,142 C415,142 458,118 458,94 C458,70 432,62 415,82 Z" fill="none" stroke="#537A6B" stroke-width="4.5"/>
+            <polyline points="392,98 403,98 408,87 415,108 421,92 426,98 438,98" fill="none" stroke="#3B6353" stroke-width="2.2"/>
+            <path d="M415,142 Q445,155 462,135" fill="none" stroke="#537A6B" stroke-width="3.5"/>
+            <circle cx="466" cy="130" r="9" fill="#E8EFEA" stroke="#537A6B" stroke-width="3"/>
+            <circle cx="466" cy="130" r="3" fill="#537A6B"/>
+            <!-- 앞면 우측 하단 전화번호 -->
+            <path d="M366,166 C366,173 372,179 379,179 L381,176 L377,173 L375,175 C372,174 371,172 370,170 L372,168 L369,164 Z" fill="#2B7A78"/>
+            <text x="390" y="177" font-family="sans-serif" font-size="12" font-weight="700" fill="#2E5244" letter-spacing="1.5">010-1234-5678</text>
+
+            <!-- 명함 뒷면 (하단) -->
+            <rect x="20" y="230" width="560" height="190" rx="4" fill="#3F6656"/>
+            <path d="M20,355 Q85,360 115,420 L20,420 Z" fill="#527B6A"/>
+            <path d="M580,230 L510,230 Q525,280 580,295 Z" fill="#527B6A"/>
+            <!-- 뒷면 식물 라인 아트 -->
+            <g stroke="#B7CFC2" stroke-width="1.3" fill="none" opacity="0.75">
+              <path d="M48,230 Q62,275 85,305"/>
+              <ellipse cx="62" cy="260" rx="4" ry="12" transform="rotate(-30 62 260)" fill="#88A999"/>
+              <ellipse cx="78" cy="282" rx="4" ry="12" transform="rotate(30 78 282)" fill="#88A999"/>
+              <path d="M545,420 Q530,375 505,345"/>
+              <ellipse cx="528" cy="385" rx="4" ry="12" transform="rotate(30 528 385)" fill="#88A999"/>
+              <ellipse cx="512" cy="362" rx="4" ry="12" transform="rotate(-30 512 362)" fill="#88A999"/>
+            </g>
+            <!-- 뒷면 중앙 하트 로고 & 텍스트 -->
+            <path d="M300,272 C291,260 274,265 274,279 C274,293 300,309 300,309 C300,309 326,293 326,279 C326,265 309,260 300,272 Z" fill="none" stroke="#F7F5EE" stroke-width="2.6"/>
+            <polyline points="280,282 290,282 295,272 300,291 305,277 309,282 320,282" fill="none" stroke="#F7F5EE" stroke-width="2.2"/>
+            <ellipse cx="326" cy="296" rx="4" ry="10" transform="rotate(40 326 296)" fill="#DCE6DF"/>
+            <text x="300" y="338" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#F7F5EE" letter-spacing="5">SUA CARE</text>
+            <line x1="175" y1="360" x2="205" y2="360" stroke="#B7CFC2" stroke-width="1.2"/>
+            <text x="300" y="364" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#E8EFEA" letter-spacing="1.5">건강한 오늘, 더 나은 내일</text>
+            <line x1="395" y1="360" x2="425" y2="360" stroke="#B7CFC2" stroke-width="1.2"/>
+            <text x="300" y="395" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#C7DCD0" letter-spacing="3.5">CARE · TRUST · HEALTH</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <span class="project-category">작품 01 · AI 브랜드 디자인</span>
+          <h3>SUA CARE 개인 명함 (앞·뒷면)</h3>
+          <p>'건강한 오늘, 더 나은 내일'이라는 슬로건과 하트 청진기 심볼을 활용해 차분한 딥 세이지 그린과 아이보리 톤으로 디자인한 명함입니다.</p>
+        </div>
+      </article>
+
+      <!-- 프로젝트 2: 첫 임상실습 카드뉴스 -->
+      <article class="project-card">
+        <div class="project-thumb" style="background-color: #E8ECE9;">
+          <!-- 실제 파일(images/work02.png)이 있으면 우선 표시하고, 없으면 올려주신 카드뉴스 표지 시안을 그대로 렌더링 -->
+          <img src="images/work02.png" alt="첫 임상실습, 떨리나요? 카드뉴스" style="display:none;" onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+          <svg viewBox="0 0 640 360" style="width:100%; height:100%; max-width:580px; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.08));" xmlns="http://www.w3.org/2000/svg">
+            <!-- 차분한 세이지 그린 한지 질감 배경 -->
+            <rect x="0" y="0" width="640" height="360" fill="#A8C0A6"/>
+            <rect x="0" y="0" width="640" height="360" fill="#FFFFFF" opacity="0.08"/>
+
+            <!-- 좌측 상단 나뭇잎과 하얀 꽃 장식 -->
+            <g>
+              <path d="M-10,60 Q45,55 95,25" fill="none" stroke="#62734D" stroke-width="3"/>
+              <ellipse cx="32" cy="36" rx="18" ry="9" transform="rotate(-35 32 36)" fill="#586943"/>
+              <ellipse cx="18" cy="74" rx="16" ry="8" transform="rotate(40 18 74)" fill="#6B7D54"/>
+              <ellipse cx="105" cy="32" rx="15" ry="7" transform="rotate(-15 105 32)" fill="#586943"/>
+              <!-- 큰 흰 꽃 (좌상단) -->
+              <g transform="translate(72, 65)">
+                <ellipse cx="0" cy="-24" rx="10" ry="22" fill="#F9FAF6"/>
+                <ellipse cx="22" cy="-8" rx="10" ry="22" transform="rotate(72 22 -8)" fill="#F3F5EE"/>
+                <ellipse cx="14" cy="19" rx="10" ry="22" transform="rotate(144 14 19)" fill="#F9FAF6"/>
+                <ellipse cx="-14" cy="19" rx="10" ry="22" transform="rotate(216 -14 19)" fill="#F3F5EE"/>
+                <ellipse cx="-22" cy="-8" rx="10" ry="22" transform="rotate(288 -22 -8)" fill="#F9FAF6"/>
+                <circle cx="0" cy="0" r="6" fill="#D5C88B"/>
+              </g>
+              <!-- 작은 흰 꽃 (좌상단 옆) -->
+              <g transform="translate(124, 52) scale(0.65)">
+                <ellipse cx="0" cy="-22" rx="9" ry="20" fill="#F9FAF6"/>
+                <ellipse cx="20" cy="-7" rx="9" ry="20" transform="rotate(72 20 -7)" fill="#F3F5EE"/>
+                <ellipse cx="13" cy="18" rx="9" ry="20" transform="rotate(144 13 18)" fill="#F9FAF6"/>
+                <ellipse cx="-13" cy="18" rx="9" ry="20" transform="rotate(216 -13 18)" fill="#F3F5EE"/>
+                <ellipse cx="-20" cy="-7" rx="9" ry="20" transform="rotate(288 -20 -7)" fill="#F9FAF6"/>
+                <circle cx="0" cy="0" r="5" fill="#D5C88B"/>
+              </g>
+            </g>
+
+            <!-- 상단 노란 나비와 점선 궤적 -->
+            <path d="M235,62 Q255,95 295,88" fill="none" stroke="#F7F8F2" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.8"/>
+            <g transform="translate(215, 42) rotate(-15)">
+              <ellipse cx="-6" cy="-6" rx="7" ry="12" fill="#E3C646"/>
+              <ellipse cx="4" cy="-4" rx="6" ry="10" fill="#C9A82E"/>
+              <ellipse cx="-4" cy="7" rx="5" ry="8" fill="#D8B838"/>
+              <path d="M0,-8 L0,10" stroke="#5A4D1E" stroke-width="1.8"/>
+            </g>
+
+            <!-- 흩날리는 하얀 꽃잎들 -->
+            <ellipse cx="450" cy="48" rx="8" ry="4" transform="rotate(30 450 48)" fill="#F9FAF6" opacity="0.9"/>
+            <ellipse cx="525" cy="96" rx="9" ry="4.5" transform="rotate(-25 525 96)" fill="#F9FAF6" opacity="0.9"/>
+            <ellipse cx="412" cy="158" rx="8" ry="4" transform="rotate(20 412 158)" fill="#F9FAF6" opacity="0.9"/>
+            <ellipse cx="145" cy="342" rx="9" ry="4" transform="rotate(25 145 342)" fill="#F9FAF6" opacity="0.9"/>
+
+            <!-- 소제목: 선배가 알려주는 5가지 -->
+            <text x="42" y="182" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="600" fill="#465846" letter-spacing="0.5">선배가 알려주는 5가지</text>
+
+            <!-- 하단 흰색 메인 타이틀 박스 -->
+            <rect x="24" y="202" width="592" height="136" fill="#FAFBF8"/>
+
+            <!-- 메인 타이틀: 첫 임상실습, 떨리나요? -->
+            <text x="44" y="268" font-family="serif" font-size="38" font-weight="800" fill="#495B4A" letter-spacing="-0.5">첫 임상실습, 떨리나요?</text>
+
+            <!-- 우측 하단 꽃과 잎사귀 장식 -->
+            <g>
+              <path d="M475,360 Q515,295 570,220" fill="none" stroke="#62734D" stroke-width="3.5"/>
+              <ellipse cx="495" cy="272" rx="22" ry="11" transform="rotate(-25 495 272)" fill="#586943"/>
+              <ellipse cx="545" cy="268" rx="22" ry="11" transform="rotate(35 545 268)" fill="#6B7D54"/>
+              <ellipse cx="525" cy="322" rx="24" ry="12" transform="rotate(-15 525 322)" fill="#586943"/>
+              <ellipse cx="585" cy="215" rx="18" ry="9" transform="rotate(25 585 215)" fill="#6B7D54"/>
+
+              <!-- 큰 흰 꽃 (우측 중앙) -->
+              <g transform="translate(555, 192)">
+                <ellipse cx="0" cy="-26" rx="11" ry="24" fill="#F9FAF6"/>
+                <ellipse cx="24" cy="-8" rx="11" ry="24" transform="rotate(72 24 -8)" fill="#F1F4EC"/>
+                <ellipse cx="15" cy="21" rx="11" ry="24" transform="rotate(144 15 21)" fill="#F9FAF6"/>
+                <ellipse cx="-15" cy="21" rx="11" ry="24" transform="rotate(216 -15 21)" fill="#F1F4EC"/>
+                <ellipse cx="-24" cy="-8" rx="11" ry="24" transform="rotate(288 -24 -8)" fill="#F9FAF6"/>
+                <circle cx="0" cy="0" r="6.5" fill="#D5C88B"/>
+              </g>
+
+              <!-- 중간 흰 꽃 (우측 하단) -->
+              <g transform="translate(472, 305) scale(0.85)">
+                <ellipse cx="0" cy="-25" rx="11" ry="23" fill="#F9FAF6"/>
+                <ellipse cx="23" cy="-8" rx="11" ry="23" transform="rotate(72 23 -8)" fill="#F1F4EC"/>
+                <ellipse cx="14" cy="20" rx="11" ry="23" transform="rotate(144 14 20)" fill="#F9FAF6"/>
+                <ellipse cx="-14" cy="20" rx="11" ry="23" transform="rotate(216 -14 20)" fill="#F1F4EC"/>
+                <ellipse cx="-23" cy="-8" rx="11" ry="23" transform="rotate(288 -23 -8)" fill="#F9FAF6"/>
+                <circle cx="0" cy="0" r="6" fill="#D5C88B"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="project-body">
+          <span class="project-category">작품 02 · 간호학과 카드뉴스</span>
+          <h3>선배가 알려주는 5가지: 첫 임상실습</h3>
+          <p>손위생 철저, 모르면 묻고 추측하지 않기, 기록은 그 자리에서 작성하기, 환자 정보 보호, 천천히 정확히 임하기 등 실습 전 필수 수칙 5가지를 정리한 카드뉴스입니다.</p>
+        </div>
+      </article>
+
+      <!-- 프로젝트 3: 손 씻기 3단 접지 리플릿 -->
+      <article class="project-card">
+        <div class="project-thumb" style="background-color: #EDF3F5;">
+          <!-- 실제 파일(images/work03.png)이 있으면 우선 표시하고, 없으면 올려주신 3단 접지 리플릿 시안을 그대로 렌더링 -->
+          <img src="images/work03.png" alt="올바른 손 씻기 6단계 3단 접지 리플릿" style="display:none;" onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+          <svg viewBox="0 0 660 390" style="width:100%; height:100%; max-width:600px; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.08));" xmlns="http://www.w3.org/2000/svg">
+            <!-- 전체 배경 (연한 하늘/민트 톤) -->
+            <rect x="0" y="0" width="660" height="390" fill="#F2F9FC"/>
+
+            <!-- 상단 & 하단 파스텔 물결/어닝 장식 -->
+            <g>
+              <path d="M0,0 H44 V22 A22,22 0 0 1 0,22 Z" fill="#A9E0EC"/>
+              <path d="M44,0 H88 V22 A22,22 0 0 1 44,22 Z" fill="#BCEAD5"/>
+              <path d="M88,0 H132 V22 A22,22 0 0 1 88,22 Z" fill="#A9E0EC"/>
+              <path d="M132,0 H176 V22 A22,22 0 0 1 132,22 Z" fill="#BCEAD5"/>
+              <path d="M176,0 H220 V22 A22,22 0 0 1 176,22 Z" fill="#A9E0EC"/>
+              <path d="M220,0 H264 V22 A22,22 0 0 1 220,22 Z" fill="#BCEAD5"/>
+              <path d="M264,0 H308 V22 A22,22 0 0 1 264,22 Z" fill="#A9E0EC"/>
+              <path d="M308,0 H352 V22 A22,22 0 0 1 308,22 Z" fill="#BCEAD5"/>
+              <path d="M352,0 H396 V22 A22,22 0 0 1 352,22 Z" fill="#A9E0EC"/>
+              <path d="M396,0 H440 V22 A22,22 0 0 1 396,22 Z" fill="#BCEAD5"/>
+              <path d="M440,0 H484 V22 A22,22 0 0 1 440,22 Z" fill="#A9E0EC"/>
+              <path d="M484,0 H528 V22 A22,22 0 0 1 484,22 Z" fill="#BCEAD5"/>
+              <path d="M528,0 H572 V22 A22,22 0 0 1 528,22 Z" fill="#A9E0EC"/>
+              <path d="M572,0 H616 V22 A22,22 0 0 1 572,22 Z" fill="#BCEAD5"/>
+              <path d="M616,0 H660 V22 A22,22 0 0 1 616,22 Z" fill="#A9E0EC"/>
+
+              <path d="M0,390 H44 V368 A22,22 0 0 0 0,368 Z" fill="#A9E0EC"/>
+              <path d="M44,390 H88 V368 A22,22 0 0 0 44,368 Z" fill="#BCEAD5"/>
+              <path d="M88,390 H132 V368 A22,22 0 0 0 88,368 Z" fill="#A9E0EC"/>
+              <path d="M132,390 H176 V368 A22,22 0 0 0 132,368 Z" fill="#BCEAD5"/>
+              <path d="M176,390 H220 V368 A22,22 0 0 0 176,368 Z" fill="#A9E0EC"/>
+              <path d="M220,390 H264 V368 A22,22 0 0 0 220,368 Z" fill="#BCEAD5"/>
+              <path d="M264,390 H308 V368 A22,22 0 0 0 264,368 Z" fill="#A9E0EC"/>
+              <path d="M308,390 H352 V368 A22,22 0 0 0 308,368 Z" fill="#BCEAD5"/>
+              <path d="M352,390 H396 V368 A22,22 0 0 0 352,368 Z" fill="#A9E0EC"/>
+              <path d="M396,390 H440 V368 A22,22 0 0 0 396,368 Z" fill="#BCEAD5"/>
+              <path d="M440,390 H484 V368 A22,22 0 0 0 440,368 Z" fill="#A9E0EC"/>
+              <path d="M484,390 H528 V368 A22,22 0 0 0 484,368 Z" fill="#BCEAD5"/>
+              <path d="M528,390 H572 V368 A22,22 0 0 0 528,368 Z" fill="#A9E0EC"/>
+              <path d="M572,390 H616 V368 A22,22 0 0 0 572,368 Z" fill="#BCEAD5"/>
+              <path d="M616,390 H660 V368 A22,22 0 0 0 616,368 Z" fill="#A9E0EC"/>
+            </g>
+
+            <!-- 3단 접지 점선 가이드 -->
+            <rect x="10" y="10" width="640" height="370" fill="none" stroke="#536872" stroke-width="1" stroke-dasharray="4 3"/>
+            <line x1="220" y1="10" x2="220" y2="380" stroke="#536872" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="440" y1="10" x2="440" y2="380" stroke="#536872" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+            <!-- ================= 1단: 언제 씻나요? ================= -->
+            <rect x="44" y="54" width="142" height="30" rx="15" fill="#B5E5F2"/>
+            <text x="115" y="75" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="#1A2B34">언제 씻나요?</text>
+
+            <!-- 항목 1: 외출에서 돌아왔을 때 -->
+            <g transform="translate(26, 98)">
+              <polygon points="16,4 2,16 30,16" fill="#E88B68"/>
+              <rect x="6" y="16" width="20" height="22" fill="#FBE6C2" stroke="#333" stroke-width="1.2"/>
+              <circle cx="24" cy="18" r="5" fill="#F4C7A1" stroke="#333" stroke-width="1.1"/>
+              <rect x="18" y="23" width="12" height="14" rx="2" fill="#5D9CEC" stroke="#333" stroke-width="1.1"/>
+              <text x="88" y="18" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#222">외출에서</text>
+              <text x="88" y="32" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#222">돌아왔을 때</text>
+              <!-- 외투 아이콘 -->
+              <path d="M150,8 L164,8 L174,18 L170,36 L144,36 L140,18 Z" fill="#95D5B2" stroke="#333" stroke-width="1.2"/>
+            </g>
+
+            <!-- 항목 2: 음식을 만들기 전과 후 -->
+            <g transform="translate(26, 150)">
+              <text x="72" y="22" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#222">음식을 만들기 전과 후</text>
+              <rect x="144" y="18" width="24" height="14" rx="2" fill="#B0BEC5" stroke="#333" stroke-width="1.2"/>
+              <path d="M148,14 Q156,6 164,14" fill="none" stroke="#90A4AE" stroke-width="1.5"/>
+            </g>
+
+            <!-- 항목 3: 화장실을 다녀온 뒤 -->
+            <g transform="translate(26, 198)">
+              <rect x="8" y="14" width="12" height="18" rx="2" fill="#FFFFFF" stroke="#333" stroke-width="1.2"/>
+              <rect x="28" y="4" width="16" height="30" fill="#D0ECE7" stroke="#333" stroke-width="1.2"/>
+              <text x="112" y="24" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#222">화장실을 다녀온 뒤</text>
+            </g>
+
+            <!-- 항목 4: 기침이나 재채기를 한 뒤 -->
+            <g transform="translate(26, 248)">
+              <text x="72" y="24" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#222">기침이나 재채기를 한 뒤</text>
+              <circle cx="156" cy="14" r="7" fill="#F4C7A1" stroke="#333" stroke-width="1.2"/>
+              <rect x="146" y="21" width="20" height="16" rx="3" fill="#90A4AE" stroke="#333" stroke-width="1.2"/>
+              <polygon points="150,15 162,15 156,24" fill="#FFFFFF" stroke="#333" stroke-width="1"/>
+            </g>
+
+            <!-- 항목 5: 환자를 돌보기 전과 후 -->
+            <g transform="translate(26, 300)">
+              <circle cx="18" cy="16" r="8" fill="#F4C7A1" stroke="#333" stroke-width="1.2"/>
+              <rect x="12" y="4" width="12" height="5" fill="#FFFFFF" stroke="#333" stroke-width="1"/>
+              <path d="M8,36 C8,26 28,26 28,36 Z" fill="#81C784" stroke="#333" stroke-width="1.2"/>
+              <path d="M36,10 C34,7 30,8 30,11 C30,14 36,18 36,18 C36,18 42,14 42,11 C42,8 38,7 36,10 Z" fill="#FF6B8B"/>
+              <text x="114" y="24" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#222">환자를 돌보기 전과 후</text>
+            </g>
+
+            <!-- ================= 2단: 어떻게 씻나요? ================= -->
+            <rect x="256" y="54" width="148" height="30" rx="15" fill="#BCEAD5"/>
+            <text x="330" y="75" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="#1A2B34">어떻게 씻나요?</text>
+            <text x="330" y="102" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#1A2B34">올바른 손 씻기 6단계</text>
+
+            <!-- 1~6단계 그리드 -->
+            <!-- 1단계 -->
+            <g transform="translate(232, 116)">
+              <rect x="4" y="0" width="32" height="14" rx="7" fill="#6A4C93"/>
+              <text x="20" y="10" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#FFF">1단계</text>
+              <text x="58" y="11" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#222">손바닥</text>
+              <ellipse cx="44" cy="32" rx="14" ry="8" transform="rotate(-25 44 32)" fill="#F7D1BA" stroke="#333" stroke-width="1.2"/>
+              <ellipse cx="52" cy="35" rx="14" ry="8" transform="rotate(20 52 35)" fill="#F2BEA0" stroke="#333" stroke-width="1.2"/>
+              <text x="48" y="56" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="600" fill="#333">손바닥을 마주 대고</text>
+              <text x="48" y="66" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="600" fill="#333">문지르기</text>
+            </g>
+            <!-- 2단계 -->
+            <g transform="translate(334, 116)">
+              <rect x="4" y="0" width="32" height="14" rx="7" fill="#6A4C93"/>
+              <text x="20" y="10" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#FFF">2단계</text>
+              <text x="58" y="11" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#222">손등</text>
+              <ellipse cx="46" cy="30" rx="15" ry="7" transform="rotate(-15 46 30)" fill="#F7D1BA" stroke="#333" stroke-width="1.2"/>
+              <ellipse cx="50" cy="37" rx="15" ry="7" transform="rotate(-10 50 37)" fill="#F2BEA0" stroke="#333" stroke-width="1.2"/>
+              <text x="48" y="56" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="600" fill="#333">손등과 손바닥을</text>
+              <text x="48" y="66" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="600" fill="#333">마주 대고 문지르기</text>
+            </g>
+            <!-- 3단계 -->
+            <g transform="translate(232, 198)">
+              <rect x="4" y="0" width="32" height="14" rx="7" fill="#6A4C93"/>
+              <text x="20" y="10" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#FFF">3단계</text>
+              <text x="64" y="11" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#222">손가락 사이</text>
+              <ellipse cx="44" cy="33" rx="14" ry="8" transform="rotate(-15 44 33)" fill="#F7D1BA" stroke="#333" stroke-width="1.2"/>
+              <ellipse cx="54" cy="33" rx="14" ry="8" transform="rotate(15 54 33)" fill="#F2BEA0" stroke="#333" stroke-width="1.2"/>
+              <text x="48" y="56" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="600" fill="#333">손깍지를 끼고</text>
+              <text x="48" y="66" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="600" fill="#333">문지르기</text>
+            </g>
+            <!-- 4단계 -->
+            <g transform="translate(334, 198)">
+              <rect x="4" y="0" width="32" height="14" rx="7" fill="#6A4C93"/>
+              <text x="20" y="10" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#FFF">4단계</text>
+              <text x="64" y="11" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#222">두 손 모아</text>
+              <rect x="34" y="26" width="28" height="14" rx="7" fill="#F7D1BA" stroke="#333" stroke-width="1.2"/>
+              <line x1="48" y1="26" x2="48" y2="40" stroke="#333" stroke-width="1.2"/>
+              <text x="48" y="56" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="600" fill="#333">손가락을 마주 잡고</text>
+              <text x="48" y="66" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="600" fill="#333">문지르기</text>
+            </g>
+            <!-- 5단계 -->
+            <g transform="translate(232, 280)">
+              <rect x="4" y="0" width="32" height="14" rx="7" fill="#6A4C93"/>
+              <text x="20" y="10" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#FFF">5단계</text>
+              <text x="64" y="11" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#222">엄지손가락</text>
+              <ellipse cx="48" cy="33" rx="13" ry="8" fill="#F7D1BA" stroke="#333" stroke-width="1.2"/>
+              <path d="M46,22 L46,32" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+              <text x="48" y="56" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="600" fill="#333">엄지를 감싸 돌리며</text>
+              <text x="48" y="66" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="600" fill="#333">문지르기</text>
+            </g>
+            <!-- 6단계 -->
+            <g transform="translate(334, 280)">
+              <rect x="4" y="0" width="32" height="14" rx="7" fill="#6A4C93"/>
+              <text x="20" y="10" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#FFF">6단계</text>
+              <text x="62" y="11" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#222">손톱 밑</text>
+              <ellipse cx="48" cy="35" rx="14" ry="7" fill="#F7D1BA" stroke="#333" stroke-width="1.2"/>
+              <ellipse cx="48" cy="27" rx="8" ry="6" fill="#F2BEA0" stroke="#333" stroke-width="1.2"/>
+              <text x="48" y="56" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="600" fill="#333">손톱 끝을 손바닥에</text>
+              <text x="48" y="66" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="600" fill="#333">문지르기</text>
+            </g>
+
+            <!-- ================= 3단: 기억해 주세요! ================= -->
+            <rect x="476" y="54" width="148" height="30" rx="15" fill="#BCEAD5"/>
+            <text x="550" y="75" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="#1A2B34">기억해 주세요!</text>
+
+            <!-- 체크 1: 비누 30초 이상 -->
+            <g transform="translate(456, 102)">
+              <rect x="0" y="2" width="12" height="12" rx="2" fill="#D1C4E9" stroke="#333" stroke-width="1.2"/>
+              <polyline points="2,8 5,11 11,3" fill="none" stroke="#333" stroke-width="1.5"/>
+              <text x="18" y="12" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#222">비누를 사용해 30초 이상</text>
+              <text x="18" y="26" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#222">꼼꼼하게 씻기</text>
+              <circle cx="164" cy="18" r="11" fill="#FFF" stroke="#333" stroke-width="1.2"/>
+              <polyline points="164,11 164,18 169,18" fill="none" stroke="#333" stroke-width="1.2"/>
+            </g>
+
+            <!-- 체크 2: 손목까지 씻기 -->
+            <g transform="translate(456, 162)">
+              <rect x="0" y="2" width="12" height="12" rx="2" fill="#D1C4E9" stroke="#333" stroke-width="1.2"/>
+              <polyline points="2,8 5,11 11,3" fill="none" stroke="#333" stroke-width="1.5"/>
+              <text x="18" y="12" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#222">손목까지 씻기</text>
+              <ellipse cx="158" cy="14" rx="12" ry="7" transform="rotate(-35 158 14)" fill="#F7D1BA" stroke="#333" stroke-width="1.2"/>
+            </g>
+
+            <!-- 체크 3: 깨끗한 수건으로 건조 -->
+            <g transform="translate(456, 214)">
+              <rect x="0" y="2" width="12" height="12" rx="2" fill="#D1C4E9" stroke="#333" stroke-width="1.2"/>
+              <polyline points="2,8 5,11 11,3" fill="none" stroke="#333" stroke-width="1.5"/>
+              <text x="18" y="12" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#222">깨끗한 수건이나</text>
+              <text x="18" y="26" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#222">적절한 방법으로</text>
+              <text x="18" y="40" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#222">완전히 건조하기</text>
+              <rect x="148" y="8" width="22" height="28" rx="2" fill="#B3E5FC" stroke="#333" stroke-width="1.2"/>
+            </g>
+
+            <!-- 체크 4: 물과 비누로 씻기 -->
+            <g transform="translate(456, 276)">
+              <rect x="0" y="2" width="12" height="12" rx="2" fill="#D1C4E9" stroke="#333" stroke-width="1.2"/>
+              <polyline points="2,8 5,11 11,3" fill="none" stroke="#333" stroke-width="1.5"/>
+              <text x="18" y="12" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#222">손이 눈에 띄게 더럽거나</text>
+              <text x="18" y="26" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#222">오염된 경우에는</text>
+              <text x="18" y="40" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#222">물과 비누로 씻기</text>
+              <path d="M164,6 C164,6 159,13 159,16 A5,5 0 0 0 169,16 C169,13 164,6 164,6 Z" fill="#81D4FA" stroke="#333" stroke-width="1"/>
+            </g>
+
+            <!-- 출처 표기 -->
+            <text x="550" y="348" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#222">출처 : 질병관리청, 세계보건기구(WHO)</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <span class="project-category">작품 03 · 보건 교육 3단 접지</span>
+          <h3>우리 가족을 지키는 올바른 손 씻기 6단계</h3>
+          <p>질병관리청과 WHO 자료를 바탕으로 언제 씻어야 하는지, 올바른 손 씻기 6단계 방법, 30초 이상 비누로 꼼꼼히 씻는 수칙을 담은 3단 접지 캠페인 리플릿입니다.</p>
+        </div>
+      </article>
+
+      <!-- 프로젝트 4: 심폐소생술(CPR) 교육 영상 -->
+      <article class="project-card">
+        <div class="project-thumb" style="background-color: #102022; flex-direction: column; padding: 1rem; height: auto; min-height: 360px;">
+          <!-- 실제 GitHub 폴더에 images/promo.mp4 파일이 있을 경우 우선 표시 -->
+          <video id="real-promo-video" controls preload="metadata" style="display: none; width: 100%; max-height: 340px; border-radius: 10px; background: #000;" onloadeddata="this.style.display='block'; document.getElementById('interactive-video-player').style.display='none';">
+            <source src="images/promo.mp4" type="video/mp4">
+          </video>
+
+          <!-- 미리보기에서도 직접 재생/일시정지 및 자막·음성을 확인할 수 있는 인터랙티브 영상 플레이어 -->
+          <div id="interactive-video-player" style="width: 100%; border-radius: 12px; overflow: hidden; background: #0B1618; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 8px 20px rgba(0,0,0,0.35);">
+            <!-- 영상 화면 영역 -->
+            <div id="video-stage" style="position: relative; width: 100%; height: 240px; background: linear-gradient(135deg, #1E4645 0%, #0F2526 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 1.2rem; color: #FFFFFF; transition: background 0.5s ease;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span id="video-step-badge" style="background: #2B7A78; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; padding: 0.25rem 0.7rem; border-radius: 999px;">SCENE 1 / 4</span>
+                <span style="font-size: 0.75rem; color: #A8DADC; font-weight: 600;">images/promo.mp4</span>
+              </div>
+
+              <div style="text-align: center; padding: 0 0.5rem;">
+                <div id="video-icon" style="font-size: 2.2rem; margin-bottom: 0.3rem;">🩺</div>
+                <h4 id="video-slide-title" style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.3rem; letter-spacing: -0.3px;">심폐소생술(CPR) 기본 시행 방법</h4>
+                <p id="video-slide-sub" style="font-size: 0.85rem; color: #DEF2F1;">간호학과 학생이라면 꼭 알아야 할 응급처치 핵심 절차</p>
+              </div>
+
+              <!-- 하단 자막 바 -->
+              <div style="background: rgba(0, 0, 0, 0.65); padding: 0.55rem 0.85rem; border-radius: 8px; text-align: center;">
+                <p id="video-caption" style="font-size: 0.83rem; color: #FFFFFF; line-height: 1.4;">"안녕하세요. 오늘은 간호학과 학생이라면 꼭 알아야 할 심폐소생술(CPR)의 기본 시행 방법에 대해 알아보겠습니다."</p>
+              </div>
+            </div>
+
+            <!-- 재생 컨트롤 바 -->
+            <div style="background: #142628; padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.8rem; border-top: 1px solid rgba(255,255,255,0.1);">
+              <button type="button" id="video-play-btn" onclick="togglePromoVideo()" style="background: #2B7A78; color: #FFFFFF; border: none; border-radius: 6px; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap;">▶ 재생</button>
+              <div style="flex: 1; height: 6px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; cursor: pointer;" onclick="seekPromoVideo(event)">
+                <div id="video-progress-bar" style="width: 0%; height: 100%; background: #4ECDC4; transition: width 0.2s linear;"></div>
+              </div>
+              <span id="video-time-label" style="font-size: 0.75rem; color: #A8DADC; font-variant-numeric: tabular-nums; white-space: nowrap;">00:00 / 01:13</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-body">
+          <span class="project-category">영상 · AI 응급처치 교육 영상</span>
+          <h3>심폐소생술(CPR) 기본 시행 방법 및 AED 사용법</h3>
+          <p>환자 발견 시 안전 확인, 10초 이내 호흡·맥박 동시 확인, 가슴압박(분당 100~120회·깊이 약 5cm)과 인공호흡(30:2) 비율, 자동심장충격기(AED) 사용 절차를 정리한 1분 13초 분량의 안내 영상입니다.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. 스킬 -->
+  <section id="skills">
+    <div class="section-header">
+      <h2>스킬</h2>
+      <p>간호 전공 기초 역량 및 디지털 콘텐츠 제작 도구 활용 능력입니다</p>
+    </div>
+    <div class="skill-list">
+      <span class="skill-tag">기초 의학용어</span>
+      <span class="skill-tag">보건 교육 자료 기획</span>
+      <span class="skill-tag">환자 중심 커뮤니케이션</span>
+      <span class="skill-tag">생성형 AI 프롬프트 활용</span>
+      <span class="skill-tag">카드뉴스 디자인</span>
+      <span class="skill-tag">AI 영상 · 오디오 편집</span>
+      <span class="skill-tag">HTML / CSS 기초</span>
+    </div>
+  </section>
+
+  <!-- 6. 연락처 -->
+  <section id="contact">
+    <div class="contact-card">
+      <h2>연락처</h2>
+      <p>포트폴리오에 대한 의견이나 궁금한 점이 있다면 아래 이메일로 연락해 주세요.</p>
+      <a href="mailto:nursing.kim@example.com" class="email-btn">이메일 보내기</a>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <p style="margin-bottom: 0.4rem; font-weight: 600; color: var(--text-main);">이 사이트의 글과 작품은 AI 도구의 도움으로 만들고 직접 다듬었습니다</p>
+    <p>© 2026 조수아. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // 미리보기용 CPR 영상 슬라이드 및 음성 재생 스크립트
+    const cprScenes = [
+      {
+        badge: "SCENE 1 / 4 · 안전 및 반응 확인",
+        icon: "🩺",
+        title: "1단계: 현장 안전 및 환자 반응 확인",
+        sub: "주변 위험 요소 확인 후 어깨를 두드리며 의식·호흡·맥박 동시 확인",
+        caption: "\"먼저 주변 안전을 확인하고 어깨를 두드리며 반응을 살핍니다. 반응이 없다면 즉시 도움을 요청하고 10초 이내에 호흡과 맥박을 동시에 확인합니다.\"",
+        bg: "linear-gradient(135deg, #1E4645 0%, #0F2526 100%)"
+      },
+      {
+        badge: "SCENE 2 / 4 · 가슴압박 시행",
+        icon: "💓",
+        title: "2단계: 가슴압박 (분당 100~120회)",
+        sub: "가슴 중앙(흉골 아래쪽 절반) · 깊이 약 5cm · 충분한 이완 유지",
+        caption: "\"정상 호흡과 맥박이 없다면 즉시 가슴 중앙에 손꿈치를 대고 양팔을 곧게 편 상태로 분당 100~120회 속도, 약 5cm 깊이로 강하고 빠르게 압박합니다.\"",
+        bg: "linear-gradient(135deg, #244F4D 0%, #132C2D 100%)"
+      },
+      {
+        badge: "SCENE 3 / 4 · 인공호흡 비율",
+        icon: "🫁",
+        title: "3단계: 가슴압박 30회 : 인공호흡 2회",
+        sub: "기도 개방 후 30:2 비율로 구조호흡 반복 시행",
+        caption: "\"기도를 열고 인공호흡을 시행할 수 있는 경우에는 가슴압박 30회와 인공호흡 2회를 중단 없이 반복합니다.\"",
+        bg: "linear-gradient(135deg, #1B3B48 0%, #0E1F28 100%)"
+      },
+      {
+        badge: "SCENE 4 / 4 · 자동심장충격기(AED)",
+        icon: "⚡",
+        title: "4단계: 자동심장충격기(AED) 사용",
+        sub: "전원 켜기 → 음성 안내 따르기 → 분석·충격 시 환자 접촉 금지",
+        caption: "\"자동심장충격기가 도착하면 전원을 켜고 음성 안내에 따라 사용하며, 심장 리듬 분석과 충격 시에는 반드시 환자에게서 떨어져야 합니다.\"",
+        bg: "linear-gradient(135deg, #2B5956 0%, #142B2A 100%)"
+      }
+    ];
+
+    let isPlaying = false;
+    let currentSec = 0;
+    const totalSec = 73;
+    let videoTimer = null;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateVideoUI() {
+      const progress = (currentSec / totalSec) * 100;
+      document.getElementById('video-progress-bar').style.width = `${progress}%`;
+      document.getElementById('video-time-label').textContent = `${formatTime(currentSec)} / 01:13`;
+
+      const sceneIndex = Math.min(Math.floor((currentSec / totalSec) * cprScenes.length), cprScenes.length - 1);
+      const scene = cprScenes[sceneIndex];
+      document.getElementById('video-step-badge').textContent = scene.badge;
+      document.getElementById('video-icon').textContent = scene.icon;
+      document.getElementById('video-slide-title').textContent = scene.title;
+      document.getElementById('video-slide-sub').textContent = scene.sub;
+      document.getElementById('video-caption').textContent = scene.caption;
+      document.getElementById('video-stage').style.background = scene.bg;
+    }
+
+    function togglePromoVideo() {
+      const btn = document.getElementById('video-play-btn');
+      if (isPlaying) {
+        clearInterval(videoTimer);
+        isPlaying = false;
+        btn.textContent = "▶ 재생";
+      } else {
+        if (currentSec >= totalSec) currentSec = 0;
+        isPlaying = true;
+        btn.textContent = "⏸ 일시정지";
+        videoTimer = setInterval(() => {
+          currentSec++;
+          if (currentSec >= totalSec) {
+            clearInterval(videoTimer);
+            isPlaying = false;
+            btn.textContent = "↻ 다시 재생";
+          }
+          updateVideoUI();
+        }, 1000);
+      }
+    }
+
+    function seekPromoVideo(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      currentSec = Math.max(0, Math.min(totalSec, Math.round((clickX / rect.width) * totalSec)));
+      updateVideoUI();
+    }
+  </script>
+
+</body>
+</html>
